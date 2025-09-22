@@ -1,38 +1,36 @@
 import tensorflow as tf
-from tensorflow.keras import layers, models
+from tensorflow.keras import layers,models
 import matplotlib.pyplot as plt
 
 # Load MNIST dataset
-(x_train, y_train), (x_test, y_test) = tf.keras.datasets.mnist.load_data()
+(x_train,y_train), (x_test,y_test) =tf.keras.dataset.mnist.load_data()
 
-# Normalize pixel values to range [0, 1]
-x_train, x_test = x_train / 255.0, x_test / 255.0
+# normalize the data
+x_train, x_test = x_train/255.0,x_test/255.0
 
-# Build the model
-model = models.Sequential([
-    layers.Flatten(input_shape=(28, 28)),   # Flatten 28x28 images to 1D vector
-    layers.Dense(128),                      # Fully connected layer
-    layers.LeakyReLU(alpha=0.01),           # LeakyReLU activation function
-    layers.Dense(10, activation='softmax')  # Output layer with 10 classes
+#Build the model
+model = models.sequential([
+    layers.flatten(input_shampe =(28,28)),
+    layers.dense(128, activation='relu'),
+    layers.dense(10, activation='softmax')
 ])
 
 # Compile the model
-model.compile(optimizer='RMSprop',
-              loss='sparse_categorical_crossentropy',
-              metrics=['accuracy'])
+model.compile(optimizer ='adam',
+             loss='sparse_categorical_crossentwopy',
+             metrica=['accuracy'])
 
-# Train the model
-model.fit(x_train, y_train, epochs=7)
+# train the model 
+model.fit(x_train, y_train, epochs =5)
 
-# Evaluate the model
-test_loss, test_accuracy = model.evaluate(x_test, y_test)
-print(f"Test accuracy: {test_accuracy:.4f}")
+#Evaluate the model
+test_loss , test_acc = model.evaluate(x_test,y_test)
+print(f"Test accuracy: {test_acc}")
 
-# Make predictions
+#Make predictions
 predictions = model.predict(x_test)
 
-# Display the first test image and prediction
+# display the first image and prediction
 plt.imshow(x_test[0], cmap=plt.cm.binary)
 plt.title(f"Predicted: {predictions[0].argmax()}")
-plt.axis('off')
 plt.show()
